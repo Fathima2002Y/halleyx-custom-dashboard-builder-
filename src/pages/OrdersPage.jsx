@@ -57,21 +57,21 @@ export default function OrdersPage() {
   const statCards = [
     { label: 'Total Orders', value: stats.total, icon: Package, color: 'bg-brand-50 text-brand-400' },
     { label: 'Pending', value: stats.pending, icon: Clock, color: 'bg-amber-50 text-amber-500' },
-    { label: 'In Progress', value: stats.inProgress, icon: Loader, color: 'bg-blue-50 text-blue-500' },
+    { label: 'In progress', value: stats.inProgress, icon: Loader, color: 'bg-blue-50 text-blue-500' },
     { label: 'Completed', value: stats.completed, icon: CheckCircle, color: 'bg-emerald-50 text-emerald-500' },
   ];
 
   return (
-    <div className="p-6 lg:p-8">
+    <div className="p-4 sm:p-6 lg:p-8">
       {/* Header */}
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
         <div>
           <h1 className="text-2xl font-heading font-bold text-slate-800">Customer Orders</h1>
           <p className="text-sm text-slate-400 mt-1">Manage and track all customer orders</p>
         </div>
         <button
           onClick={() => { setEditingOrder(null); setModalOpen(true); }}
-          className="flex items-center gap-2 px-4 py-2.5 bg-brand-400 text-white text-sm font-medium rounded-lg hover:bg-brand-500 transition-colors shadow-sm shadow-brand-400/25"
+          className="flex items-center gap-2 px-4 py-2.5 bg-brand-400 text-white text-sm font-medium rounded-lg hover:bg-brand-500 transition-colors shadow-sm shadow-brand-400/25 w-full sm:w-auto justify-center"
         >
           <Plus size={18} />
           Create Order
@@ -87,7 +87,7 @@ export default function OrdersPage() {
       )}
 
       {/* Stats */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5 mb-6">
         {statCards.map(({ label, value, icon: Icon, color }) => (
           <div
             key={label}
@@ -112,7 +112,7 @@ export default function OrdersPage() {
           placeholder="Search by name, product, or status..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full max-w-md pl-10 pr-4 py-2.5 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-400/30 focus:border-brand-400 transition-all"
+          className="w-full md:max-w-xs pl-10 pr-4 py-2.5 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-400/30 focus:border-brand-400 transition-all"
         />
       </div>
 

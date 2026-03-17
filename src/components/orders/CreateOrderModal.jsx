@@ -104,17 +104,42 @@ export default function CreateOrderModal({ open, onClose, editData = null }) {
     }
   };
 
-  const inputClass = (field) =>
-    `w-full px-3 py-2 text-sm border rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-400/30 focus:border-brand-400 transition-all ${
-      errors[field] ? 'border-red-300' : 'border-slate-200'
-    }`;
+  const inputStyle = (field) => ({
+    width: '100%',
+    padding: '8px 12px',
+    fontSize: 14,
+    border: `1px solid ${errors[field] ? '#ef4444' : '#e2e8f0'}`,
+    borderRadius: 8,
+    background: '#fff',
+    outline: 'none',
+    transition: 'all 0.2s ease',
+    boxShadow: errors[field] ? '0 0 0 3px rgba(239,68,68,0.1)' : 'none',
+  });
+
+  const errorEl = (field) =>
+    errors[field] ? (
+      <p style={{ color: '#ef4444', fontSize: 12, marginTop: 4, fontWeight: 500 }}>
+        {errors[field].message}
+      </p>
+    ) : null;
+
+  const labelStyle = { display: 'block', fontSize: 14, fontWeight: 500, color: '#475569', marginBottom: 4 };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-10 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-4 sm:pt-10 overflow-y-auto">
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative bg-white rounded-xl shadow-2xl w-full max-w-2xl mx-4 mb-10">
+      <div
+        className="relative bg-white rounded-xl shadow-2xl mb-10"
+        style={{
+          width: 'calc(100% - 24px)',
+          maxWidth: 640,
+          margin: '0 auto',
+          maxHeight: '90vh',
+          overflowY: 'auto',
+        }}
+      >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 sticky top-0 bg-white z-10">
           <h2 className="text-lg font-heading font-semibold text-slate-800">
             {editData ? 'Edit Order' : 'Create Order'}
           </h2>
@@ -137,92 +162,92 @@ export default function CreateOrderModal({ open, onClose, editData = null }) {
             <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">
               Customer Information
             </h3>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">First name *</label>
+                <label style={labelStyle}>First name *</label>
                 <input
-                  {...register('first_name', { required: true })}
-                  className={inputClass('first_name')}
+                  {...register('first_name', { required: 'Please fill the field' })}
+                  style={inputStyle('first_name')}
                   placeholder="John"
                 />
-                {errors.first_name && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('first_name')}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">Last name *</label>
+                <label style={labelStyle}>Last name *</label>
                 <input
-                  {...register('last_name', { required: true })}
-                  className={inputClass('last_name')}
+                  {...register('last_name', { required: 'Please fill the field' })}
+                  style={inputStyle('last_name')}
                   placeholder="Doe"
                 />
-                {errors.last_name && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('last_name')}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">Email id *</label>
+                <label style={labelStyle}>Email id *</label>
                 <input
                   type="email"
-                  {...register('email', { required: true })}
-                  className={inputClass('email')}
+                  {...register('email', { required: 'Please fill the field' })}
+                  style={inputStyle('email')}
                   placeholder="john@example.com"
                 />
-                {errors.email && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('email')}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">Phone number *</label>
+                <label style={labelStyle}>Phone number *</label>
                 <input
-                  {...register('phone', { required: true })}
-                  className={inputClass('phone')}
+                  {...register('phone', { required: 'Please fill the field' })}
+                  style={inputStyle('phone')}
                   placeholder="+1 234 567 890"
                 />
-                {errors.phone && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('phone')}
               </div>
-              <div className="col-span-2">
-                <label className="block text-sm font-medium text-slate-600 mb-1">Street Address *</label>
+              <div className="sm:col-span-2">
+                <label style={labelStyle}>Street Address *</label>
                 <input
-                  {...register('street_address', { required: true })}
-                  className={inputClass('street_address')}
+                  {...register('street_address', { required: 'Please fill the field' })}
+                  style={inputStyle('street_address')}
                   placeholder="123 Main St"
                 />
-                {errors.street_address && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('street_address')}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">City *</label>
+                <label style={labelStyle}>City *</label>
                 <input
-                  {...register('city', { required: true })}
-                  className={inputClass('city')}
+                  {...register('city', { required: 'Please fill the field' })}
+                  style={inputStyle('city')}
                   placeholder="New York"
                 />
-                {errors.city && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('city')}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">State/Province *</label>
+                <label style={labelStyle}>State/Province *</label>
                 <input
-                  {...register('state', { required: true })}
-                  className={inputClass('state')}
+                  {...register('state', { required: 'Please fill the field' })}
+                  style={inputStyle('state')}
                   placeholder="NY"
                 />
-                {errors.state && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('state')}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">Postal code *</label>
+                <label style={labelStyle}>Postal code *</label>
                 <input
-                  {...register('postal_code', { required: true })}
-                  className={inputClass('postal_code')}
+                  {...register('postal_code', { required: 'Please fill the field' })}
+                  style={inputStyle('postal_code')}
                   placeholder="10001"
                 />
-                {errors.postal_code && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('postal_code')}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">Country *</label>
+                <label style={labelStyle}>Country *</label>
                 <select
-                  {...register('country', { required: true })}
-                  className={inputClass('country')}
+                  {...register('country', { required: 'Please fill the field' })}
+                  style={inputStyle('country')}
                 >
                   <option value="">Select country</option>
                   {COUNTRIES.map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
-                {errors.country && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('country')}
               </div>
             </div>
           </div>
@@ -232,92 +257,110 @@ export default function CreateOrderModal({ open, onClose, editData = null }) {
             <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">
               Order Information
             </h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="col-span-2">
-                <label className="block text-sm font-medium text-slate-600 mb-1">Choose product *</label>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="sm:col-span-2">
+                <label style={labelStyle}>Choose product *</label>
                 <select
-                  {...register('product', { required: true })}
-                  className={inputClass('product')}
+                  {...register('product', { required: 'Please fill the field' })}
+                  style={inputStyle('product')}
                 >
                   <option value="">Select product</option>
                   {PRODUCTS.map((p) => (
                     <option key={p} value={p}>{p}</option>
                   ))}
                 </select>
-                {errors.product && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('product')}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">Quantity *</label>
+                <label style={labelStyle}>Quantity *</label>
                 <input
                   type="number"
                   min={1}
-                  {...register('quantity', { required: true, min: 1 })}
-                  className={inputClass('quantity')}
+                  {...register('quantity', {
+                    required: 'Please fill the field',
+                    min: { value: 1, message: 'Minimum value is 1' },
+                    valueAsNumber: true,
+                  })}
+                  style={inputStyle('quantity')}
                 />
-                {errors.quantity && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('quantity')}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">Unit price *</label>
-                <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400">$</span>
+                <label style={labelStyle}>Unit price *</label>
+                <div style={{ position: 'relative' }}>
+                  <span style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', fontSize: 14, color: '#94a3b8' }}>$</span>
                   <input
                     type="number"
                     step="0.01"
                     min="0"
-                    {...register('unit_price', { required: true, min: 0 })}
-                    className={`${inputClass('unit_price')} pl-7`}
+                    {...register('unit_price', {
+                      required: 'Please fill the field',
+                      min: { value: 0, message: 'Must be 0 or more' },
+                    })}
+                    style={{ ...inputStyle('unit_price'), paddingLeft: 28 }}
                     placeholder="0.00"
                   />
                 </div>
-                {errors.unit_price && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('unit_price')}
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">Total amount</label>
-                <div className="px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-600 font-medium">
+                <label style={labelStyle}>Total amount</label>
+                <div
+                  style={{
+                    padding: '8px 12px',
+                    fontSize: 14,
+                    background: '#f8fafc',
+                    border: '1px solid #e2e8f0',
+                    borderRadius: 8,
+                    color: '#64748b',
+                    fontWeight: 500,
+                    cursor: 'not-allowed',
+                  }}
+                >
                   ${totalAmount}
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-600 mb-1">Status *</label>
+                <label style={labelStyle}>Status *</label>
                 <select
-                  {...register('status', { required: true })}
-                  className={inputClass('status')}
+                  {...register('status', { required: 'Please fill the field' })}
+                  style={inputStyle('status')}
                 >
                   {STATUSES.map((s) => (
                     <option key={s} value={s}>{s}</option>
                   ))}
                 </select>
-                {errors.status && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('status')}
               </div>
-              <div className="col-span-2">
-                <label className="block text-sm font-medium text-slate-600 mb-1">Created by *</label>
+              <div className="sm:col-span-2">
+                <label style={labelStyle}>Created by *</label>
                 <select
-                  {...register('created_by', { required: true })}
-                  className={inputClass('created_by')}
+                  {...register('created_by', { required: 'Please fill the field' })}
+                  style={inputStyle('created_by')}
                 >
                   <option value="">Select creator</option>
                   {CREATORS.map((c) => (
                     <option key={c} value={c}>{c}</option>
                   ))}
                 </select>
-                {errors.created_by && <p className="text-xs text-red-500 mt-1">Please fill the field</p>}
+                {errorEl('created_by')}
               </div>
             </div>
           </div>
 
           {/* Submit */}
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2.5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+              className="px-5 py-2.5 text-sm font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors w-full sm:w-auto text-center"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2.5 text-sm font-medium text-white bg-brand-400 rounded-lg hover:bg-brand-500 transition-colors disabled:opacity-50 flex items-center gap-2"
+              className="px-5 py-2.5 text-sm font-medium text-white bg-brand-400 rounded-lg hover:bg-brand-500 transition-colors disabled:opacity-50 flex items-center gap-2 justify-center w-full sm:w-auto"
             >
               {saving && (
                 <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
@@ -325,7 +368,7 @@ export default function CreateOrderModal({ open, onClose, editData = null }) {
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
               )}
-              {editData ? 'Update Order' : 'Create Order'}
+              {editData ? 'Update' : 'Submit'}
             </button>
           </div>
         </form>

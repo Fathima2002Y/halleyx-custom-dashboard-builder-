@@ -16,7 +16,7 @@ export default function DateFilter() {
   return (
     <div className="flex items-center gap-2">
       <Calendar size={16} className="text-slate-400" />
-      <span className="text-sm text-slate-500">Show data for:</span>
+      <span className="text-sm text-slate-500 hidden sm:inline">Show data for:</span>
       <select
         value={dateFilter}
         onChange={(e) => setDateFilter(e.target.value)}

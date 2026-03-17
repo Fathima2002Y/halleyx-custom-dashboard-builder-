@@ -8,8 +8,9 @@ import { CSS } from '@dnd-kit/utilities';
 import { Settings, Trash2 } from 'lucide-react';
 import { useDashboardStore } from '../../store/useDashboardStore';
 import WidgetRenderer from './WidgetRenderer';
+import { useGridCols } from '../../hooks/useGridCols';
 
-function SortableWidget({ widget, onSettings, onDelete }) {
+function SortableWidget({ widget, onSettings, onDelete, gridCols }) {
   const {
     attributes,
     listeners,
@@ -19,11 +20,14 @@ function SortableWidget({ widget, onSettings, onDelete }) {
     isDragging,
   } = useSortable({ id: widget.id });
 
+  const configuredWidth = widget.config?.width || widget.width || 4;
+  const spanCols = Math.min(configuredWidth, gridCols);
+
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    gridColumn: `span ${Math.min(widget.width || 4, 12)}`,
-    minHeight: `${(widget.height || 4) * 60}px`,
+    gridColumn: `span ${spanCols}`,
+    minHeight: `${(widget.config?.height || widget.height || 4) * 60}px`,
   };
 
   return (
@@ -62,7 +66,7 @@ function SortableWidget({ widget, onSettings, onDelete }) {
       </div>
 
       {/* Widget content */}
-      <div className="p-1" style={{ height: `calc(${(widget.height || 4) * 60}px - 40px)` }}>
+      <div className="p-1" style={{ height: `calc(${(widget.config?.height || widget.height || 4) * 60}px - 40px)` }}>
         <WidgetRenderer config={widget} />
       </div>
     </div>
@@ -72,6 +76,7 @@ function SortableWidget({ widget, onSettings, onDelete }) {
 export default function CanvasGrid({ onSettings, onDelete }) {
   const draftWidgets = useDashboardStore((s) => s.draftWidgets);
   const { setNodeRef, isOver } = useDroppable({ id: 'canvas-drop-zone' });
+  const gridCols = useGridCols();
 
   return (
     <div
@@ -91,13 +96,14 @@ export default function CanvasGrid({ onSettings, onDelete }) {
         </div>
       ) : (
         <SortableContext items={draftWidgets.map((w) => w.id)} strategy={rectSortingStrategy}>
-          <div className="grid grid-cols-4 md:grid-cols-8 lg:grid-cols-12 gap-4 auto-rows-min">
+          <div className="canvas-grid">
             {draftWidgets.map((widget) => (
               <SortableWidget
                 key={widget.id}
                 widget={widget}
                 onSettings={onSettings}
                 onDelete={onDelete}
+                gridCols={gridCols}
               />
             ))}
           </div>

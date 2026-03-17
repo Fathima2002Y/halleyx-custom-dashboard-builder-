@@ -48,7 +48,12 @@ export default function WidgetSettingsPanel({ widget, onClose }) {
   const labelClass = 'block text-sm font-medium text-slate-600 mb-1';
 
   return (
-    <div className="w-[380px] bg-white border-l border-slate-200 flex flex-col flex-shrink-0 h-full overflow-y-auto">
+    <div className="side-panel w-full sm:w-[380px] bg-white border-l border-slate-200 flex flex-col flex-shrink-0 h-full overflow-y-auto fixed sm:relative top-0 right-0 bottom-0 z-50 sm:z-auto">
+      {/* Mobile drag handle */}
+      <div className="sm:hidden flex justify-center pt-2">
+        <div style={{ width: 40, height: 4, background: '#cbd5e1', borderRadius: 2, margin: '8px auto' }} />
+      </div>
+
       {/* Header */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
         <h3 className="text-sm font-semibold text-slate-700">Widget Settings</h3>
@@ -99,10 +104,12 @@ export default function WidgetSettingsPanel({ widget, onClose }) {
               <input
                 type="number"
                 min={1}
+                max={12}
                 value={widget.width || 4}
                 onChange={(e) => update('width', Math.max(1, parseInt(e.target.value) || 1))}
                 className={inputClass}
               />
+              <p className="text-xs text-slate-400 mt-1">Enter 1–12. Widgets auto-reflow on smaller screens.</p>
             </div>
             <div>
               <label className={labelClass}>Height (Rows) *</label>

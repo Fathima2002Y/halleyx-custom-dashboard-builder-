@@ -9,6 +9,65 @@ import {
   sortOrders,
 } from '../../../utils/aggregations';
 
+const DATE_COLUMNS = ['orderDate', 'order_date', 'Order date'];
+const CURRENCY_COLUMNS = ['totalAmount', 'total_amount', 'Total amount', 'unitPrice', 'unit_price', 'Unit price'];
+const STATUS_COLUMNS = ['status', 'Status'];
+const ORDER_ID_COLUMNS = ['order_id', 'orderId', 'Order ID'];
+
+const STATUS_STYLES = {
+  'Pending':     { bg: '#fef3c7', color: '#d97706' },
+  'In progress': { bg: '#dbeafe', color: '#2563eb' },
+  'Completed':   { bg: '#dcfce7', color: '#16a34a' },
+};
+
+function formatDate(val) {
+  if (!val) return '-';
+  return new Date(val).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
+}
+
+function formatCurrency(val) {
+  return `$${Number(val || 0).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+function renderCellValue(col, order) {
+  const val = getFieldValue(order, col);
+
+  if (DATE_COLUMNS.includes(col)) {
+    return formatDate(val);
+  }
+
+  if (CURRENCY_COLUMNS.includes(col)) {
+    return formatCurrency(val);
+  }
+
+  if (STATUS_COLUMNS.includes(col)) {
+    const style = STATUS_STYLES[val] || { bg: '#f1f5f9', color: '#64748b' };
+    return (
+      <span style={{
+        background: style.bg,
+        color: style.color,
+        padding: '2px 10px',
+        borderRadius: 999,
+        fontSize: 12,
+        fontWeight: 600,
+        whiteSpace: 'nowrap',
+        display: 'inline-block',
+      }}>
+        {val}
+      </span>
+    );
+  }
+
+  return val;
+}
+
 export default function TableWidget({ config }) {
   const orders = useOrderStore((s) => s.orders);
   const dateFilter = useDashboardStore((s) => s.dateFilter);
@@ -49,7 +108,7 @@ export default function TableWidget({ config }) {
                 <th
                   key={col}
                   className="text-left px-3 py-2 font-medium text-white sticky top-0"
-                  style={{ backgroundColor: headerBg }}
+                  style={{ backgroundColor: headerBg, whiteSpace: 'nowrap' }}
                 >
                   {col}
                 </th>
@@ -67,8 +126,16 @@ export default function TableWidget({ config }) {
               pageData.map((order, i) => (
                 <tr key={order.id || i} className="hover:bg-slate-50/50 transition-colors">
                   {columns.map((col) => (
-                    <td key={col} className="px-3 py-2 text-slate-600">
-                      {getFieldValue(order, col)}
+                    <td
+                      key={col}
+                      className="px-3 py-2"
+                      style={{
+                        color: ORDER_ID_COLUMNS.includes(col) ? '#0d9488' : '#334155',
+                        fontWeight: ORDER_ID_COLUMNS.includes(col) ? 600 : 'normal',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {renderCellValue(col, order)}
                     </td>
                   ))}
                 </tr>
