@@ -2,7 +2,11 @@
 
 A production-ready, customizable dashboard builder built with React 18, Tailwind CSS, Recharts, and Supabase. Create orders, design interactive dashboards with drag-and-drop widgets, and visualize business data in real time.
 
-![Halleyx Dashboard Builder](https://img.shields.io/badge/Built%20with-React%2018-blue) ![Tailwind CSS](https://img.shields.io/badge/Styled%20with-Tailwind%20CSS%20v3-06B6D4) ![Supabase](https://img.shields.io/badge/Backend-Supabase-3ECF8E)
+![Halleyx Dashboard Builder](https://img.shields.io/badge/Built%20with-React%2018-blue) ![Tailwind CSS](https://img.shields.io/badge/Styled%20with-Tailwind%20CSS%20v3-06B6D4) ![Supabase](https://img.shields.io/badge/Backend-Supabase-3ECF8E) [![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Vercel-black?style=for-the-badge)](https://halleyx-custom-dashboard-builder.vercel.app/)
+
+## 🌐 Live Demo
+
+**👉 [https://halleyx-custom-dashboard-builder.vercel.app/](https://halleyx-custom-dashboard-builder.vercel.app/)**
 
 ## Features
 
